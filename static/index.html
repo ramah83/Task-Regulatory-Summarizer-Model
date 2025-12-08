@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finsentsis Regulation Intelligence API</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: #F5F1ED;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #FFFFFF;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+            animation: fadeIn 0.5s ease;
+        }
+        .header {
+            background: #E8E3DD;
+            color: #1A1A1A;
+            padding: 50px 40px;
+            text-align: center;
+        }
+        .header h1 { 
+            font-size: 2.2em; 
+            margin-bottom: 12px; 
+            color: #000000;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+        .header p { 
+            font-size: 1.1em; 
+            color: #4A4A4A;
+            font-weight: 500;
+        }
+        .content { padding: 40px; background: #FFFFFF; }
+        .section { 
+            margin-bottom: 40px;
+            animation: fadeInUp 0.6s ease;
+        }
+        .section h2 { 
+            color: #1A1A1A; 
+            margin-bottom: 24px; 
+            font-size: 1.6em;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        .input-group { margin-bottom: 20px; }
+        .input-group label { 
+            display: block; 
+            margin-bottom: 10px; 
+            font-weight: 600;
+            color: #1A1A1A;
+            font-size: 14px;
+        }
+        textarea {
+            width: 100%;
+            min-height: 200px;
+            padding: 16px;
+            border: 1px solid #E8E3DD;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: 'SF Mono', 'Monaco', 'Courier New', monospace;
+            resize: vertical;
+            transition: all 0.2s ease;
+            background: #FAF8F6;
+            color: #1A1A1A;
+        }
+        textarea:focus {
+            outline: none;
+            border-color: #D4C9BE;
+            background: #FFFFFF;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #E8E3DD;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.2s ease;
+            background: #FAF8F6;
+            color: #1A1A1A;
+        }
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #D4C9BE;
+            background: #FFFFFF;
+        }
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        button {
+            flex: 1;
+            padding: 15px 30px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        button:active::before {
+            width: 300px;
+            height: 300px;
+        }
+        .btn-primary {
+            background: #D4C9BE;
+            color: #1A1A1A;
+            font-weight: 600;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            background: #C4B9AE;
+        }
+        .btn-secondary {
+            background: #E8E3DD;
+            color: #1A1A1A;
+            font-weight: 600;
+        }
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+            background: #D8D3CD;
+        }
+        .btn-success {
+            background: #F5F1ED;
+            color: #1A1A1A;
+            border: 1px solid #D4C9BE;
+            font-weight: 600;
+        }
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+            background: #E8E3DD;
+        }
+        .result-box {
+            background: #FAF8F6;
+            border: 1px solid #E8E3DD;
+            border-radius: 8px;
+            padding: 24px;
+            min-height: 200px;
+            max-height: 600px;
+            overflow-y: auto;
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.6s ease;
+        }
+        .result-box pre {
+            margin: 0;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-family: 'SF Mono', 'Monaco', 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.6;
+            color: #1A1A1A;
+        }
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #1A1A1A;
+            font-size: 16px;
+            font-weight: 500;
+        }
+        .spinner {
+            border: 3px solid #E8E3DD;
+            border-top: 3px solid #D4C9BE;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            animation: spin 0.8s linear infinite;
+            margin: 20px auto;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .stat-card {
+            background: #FAF8F6;
+            color: #1A1A1A;
+            padding: 28px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #E8E3DD;
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.6s ease;
+        }
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.06);
+            border-color: #D4C9BE;
+            background: #FFFFFF;
+        }
+        .stat-card h3 { 
+            font-size: 2.8em; 
+            margin-bottom: 8px; 
+            color: #000000;
+            font-weight: 700;
+        }
+        .stat-card p { 
+            color: #5A5A5A;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+        }
+        .error {
+            background: #FAF8F6;
+            border: 1px solid #E8C4C4;
+            color: #6A2A2A;
+            padding: 16px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-weight: 500;
+        }
+        .success {
+            background: #FAF8F6;
+            border: 1px solid #D4C9BE;
+            color: #1A1A1A;
+            padding: 16px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Finsentsis Regulation Intelligence</h1>
+            <p> Regulation Extraction & Analysis</p>
+        </div>
+        
+        <div class="content">
+            <div class="section">
+                <h2>Input Regulation Text</h2>
+                <div class="input-group">
+                    <label for="regName">Regulation Name (Optional)</label>
+                    <input type="text" id="regName" placeholder="e.g., GDPR Article 5">
+                </div>
+                <div class="input-group">
+                    <label for="regText">Regulation Text</label>
+                    <textarea id="regText" placeholder="Paste your regulation text here...">GDPR Article 5 – Principles relating to processing of personal data:
+
+1. Personal data shall be processed lawfully, fairly and in a transparent manner in relation to the data subject.
+
+2. Personal data shall be collected for specified, explicit and legitimate purposes and not further processed in a manner that is incompatible with those purposes.
+
+3. Personal data shall be adequate, relevant and limited to what is necessary in relation to the purposes for which they are processed.
+
+4. Personal data shall be accurate and, where necessary, kept up to date; every reasonable step must be taken to ensure that personal data that are inaccurate are erased or rectified without delay.
+
+5. Personal data shall be kept in a form which permits identification of data subjects for no longer than is necessary for the purposes for which the personal data are processed.
+
+6. Personal data shall be processed in a manner that ensures appropriate security, including protection against unauthorised or unlawful processing and against accidental loss, destruction or damage, using appropriate technical or organisational measures.
+
+The controller shall be responsible for, and able to demonstrate compliance with, these principles.</textarea>
+                </div>
+                
+                <div class="button-group">
+                    <button class="btn-primary" onclick="extractRegulation()">Extract & Analyze</button>
+                    <button class="btn-secondary" onclick="summarizeOnly()">Summarize Only</button>
+                    <button class="btn-success" onclick="checkHealth()">Check API Health</button>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>Results</h2>
+                <div id="stats" class="stats" style="display: none;"></div>
+                <div id="result" class="result-box">
+                    <pre>Click a button above to start analysis...</pre>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const API_BASE = 'http://localhost:8000/api';
+        
+        function showLoading() {
+            document.getElementById('result').innerHTML = '<div class="loading"><div class="spinner"></div>Processing...</div>';
+            document.getElementById('stats').style.display = 'none';
+        }
+        
+        function showError(message) {
+            document.getElementById('result').innerHTML = `<div class="error"><strong>Error:</strong> ${message}</div>`;
+        }
+        
+        function displayFormattedResult(data) {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = `
+                <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">
+                    <div style="margin-bottom: 24px;">
+                        <h3 style="color: #8B4513; font-size: 1.1em; font-weight: 700; margin-bottom: 8px;">Regulation</h3>
+                        <p style="color: #1A1A1A; line-height: 1.6;">${data.regulation}</p>
+                    </div>
+                    
+                    <div style="margin-bottom: 24px;">
+                        <h3 style="color: #8B4513; font-size: 1.1em; font-weight: 700; margin-bottom: 8px;">Summary</h3>
+                        <p style="color: #1A1A1A; line-height: 1.6;">${data.summary}</p>
+                    </div>
+                    
+                    <div style="margin-bottom: 24px;">
+                        <h3 style="color: #8B4513; font-size: 1.1em; font-weight: 700; margin-bottom: 8px;">Requirements</h3>
+                        <ul style="color: #1A1A1A; line-height: 1.8; padding-left: 20px;">
+                            ${data.requirements.map(req => `<li style="margin-bottom: 8px;">${req}</li>`).join('')}
+                        </ul>
+                    </div>
+                    
+                    <div style="margin-bottom: 24px;">
+                        <h3 style="color: #8B4513; font-size: 1.1em; font-weight: 700; margin-bottom: 8px;">Deadlines</h3>
+                        <ul style="color: #1A1A1A; line-height: 1.8; padding-left: 20px;">
+                            ${data.deadlines.map(dl => `<li style="margin-bottom: 8px;">${dl}</li>`).join('')}
+                        </ul>
+                    </div>
+                    
+                    <div style="margin-bottom: 24px;">
+                        <h3 style="color: #8B4513; font-size: 1.1em; font-weight: 700; margin-bottom: 8px;">Responsibilities</h3>
+                        <ul style="color: #1A1A1A; line-height: 1.8; padding-left: 20px;">
+                            ${data.responsibilities.map(resp => `<li style="margin-bottom: 8px;">${resp}</li>`).join('')}
+                        </ul>
+                    </div>
+                    
+                    <div style="margin-bottom: 24px;">
+                        <h3 style="color: #8B4513; font-size: 1.1em; font-weight: 700; margin-bottom: 8px;">Penalties</h3>
+                        <p style="color: #1A1A1A; line-height: 1.6;">${data.penalties}</p>
+                    </div>
+                    
+                    <div style="margin-bottom: 24px;">
+                        <h3 style="color: #8B4513; font-size: 1.1em; font-weight: 700; margin-bottom: 8px;">Data Fields</h3>
+                        <ul style="color: #1A1A1A; line-height: 1.8; padding-left: 20px;">
+                            ${data.data_fields.map(field => `<li style="margin-bottom: 8px;">${field}</li>`).join('')}
+                        </ul>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function showSuccess(message) {
+            document.getElementById('result').innerHTML = `<div class="success">${message}</div>`;
+        }
+        
+        function displayStats(data) {
+            const statsDiv = document.getElementById('stats');
+            statsDiv.style.display = 'grid';
+            statsDiv.innerHTML = `
+                <div class="stat-card">
+                    <h3>${data.requirements.length}</h3>
+                    <p>Requirements</p>
+                </div>
+                <div class="stat-card">
+                    <h3>${data.deadlines.length}</h3>
+                    <p>Deadlines</p>
+                </div>
+                <div class="stat-card">
+                    <h3>${data.responsibilities.length}</h3>
+                    <p>Responsibilities</p>
+                </div>
+                <div class="stat-card">
+                    <h3>${data.data_fields.length}</h3>
+                    <p>Data Fields</p>
+                </div>
+            `;
+        }
+        
+        async function extractRegulation() {
+            const text = document.getElementById('regText').value;
+            const name = document.getElementById('regName').value;
+            
+            if (!text.trim()) {
+                showError('Please enter regulation text');
+                return;
+            }
+            
+            showLoading();
+            
+            try {
+                const response = await fetch(`${API_BASE}/extract`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        text: text,
+                        regulation_name: name || null
+                    })
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                
+                const data = await response.json();
+                displayStats(data);
+                displayFormattedResult(data);
+            } catch (error) {
+                showError(error.message);
+            }
+        }
+        
+        async function summarizeOnly() {
+            const text = document.getElementById('regText').value;
+            const name = document.getElementById('regName').value;
+            
+            if (!text.trim()) {
+                showError('Please enter regulation text');
+                return;
+            }
+            
+            showLoading();
+            
+            try {
+                const response = await fetch(`${API_BASE}/summarize`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        text: text,
+                        regulation_name: name || null
+                    })
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                
+                const data = await response.json();
+                displayStats(data);
+                displayFormattedResult(data);
+            } catch (error) {
+                showError(error.message);
+            }
+        }
+        
+        async function checkHealth() {
+            showLoading();
+            
+            try {
+                const response = await fetch(`${API_BASE}/health`);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                
+                const data = await response.json();
+                const statusDiv = document.getElementById('result');
+                statusDiv.innerHTML = `
+                    <div class="success">
+                        <strong>✓ API Health Check</strong><br><br>
+                        Status: <strong>${data.status.toUpperCase()}</strong><br>
+                        Model: <strong>${data.model.toUpperCase()}</strong>
+                    </div>
+                `;
+            } catch (error) {
+                showError(error.message);
+            }
+        }
+    </script>
+</body>
+</html>
