@@ -3,6 +3,9 @@ from models.schemas import RegulationInput, RegulationOutput, ErrorResponse
 from pipelines.extraction_pipeline import ExtractionPipeline
 from utils.validators import validate_text_input
 from utils.error_handler import handle_extraction_error
+import json
+import os
+from datetime import datetime
 
 router = APIRouter()
 pipeline = None
@@ -22,6 +25,21 @@ async def summarize_regulation(input_data: RegulationInput):
     
     try:
         result = pipeline.process(input_data.text, input_data.regulation_name)
+        
+        try:
+            os.makedirs("results", exist_ok=True)
+            timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+            output_file = os.path.join("results", f"regulation_{timestamp}.json")
+            
+            result_dict = result.model_dump() if hasattr(result, 'model_dump') else result.dict()
+            
+            with open(output_file, "w", encoding="utf-8") as f:
+                json.dump(result_dict, f, indent=4, ensure_ascii=False)
+            
+            print(f"[SUCCESS] JSON saved: {output_file}")
+        except Exception as save_error:
+            print(f"[ERROR] Failed to save JSON: {save_error}")
+        
         return result
     except Exception as e:
         handle_extraction_error(e)
@@ -36,6 +54,21 @@ async def extract_regulation(input_data: RegulationInput):
     
     try:
         result = pipeline.process(input_data.text, input_data.regulation_name)
+        
+        try:
+            os.makedirs("results", exist_ok=True)
+            timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+            output_file = os.path.join("results", f"regulation_{timestamp}.json")
+            
+            result_dict = result.model_dump() if hasattr(result, 'model_dump') else result.dict()
+            
+            with open(output_file, "w", encoding="utf-8") as f:
+                json.dump(result_dict, f, indent=4, ensure_ascii=False)
+            
+            print(f"[SUCCESS] JSON saved: {output_file}")
+        except Exception as save_error:
+            print(f"[ERROR] Failed to save JSON: {save_error}")
+        
         return result
     except Exception as e:
         handle_extraction_error(e)
