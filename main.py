@@ -30,7 +30,8 @@ async def root():
 
 @app.on_event("startup")
 async def startup_event():
-    initialize_pipeline()
+    print("Server starting up...")
+    pass
 
 if __name__ == "__main__":
     uvicorn.run(app, host=API_HOST, port=API_PORT)

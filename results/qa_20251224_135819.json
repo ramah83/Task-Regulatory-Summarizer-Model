@@ -1,0 +1,19 @@
+{
+    "question": "What is the right to be forgotten?",
+    "answer": "GDPR Article 20 - Right to data portability: The data subject shall have the right to receive the personal data concerning him or her, which he or she has provided to a controller, in a structured, commonly used and machine-readable format and have the right to transmit those data to another controller without hindrance from the controller to which the personal data have been provided. \n\nGDPR Article 16 - Right to rectification: The data subject shall have the right to obtain from the controller without undue delay the rectification of inaccurate personal data concerning him or her.  Taking into account the purposes of the processing, the data subject shall have the right to have incomplete personal data completed, including by means of providing a supplementary statement.",
+    "sources": [
+        {
+            "regulation": "GDPR",
+            "article": "Article 20",
+            "title": "Right to data portability",
+            "score": 0.22929910340385054
+        },
+        {
+            "regulation": "GDPR",
+            "article": "Article 16",
+            "title": "Right to rectification",
+            "score": 0.21810080373075702
+        }
+    ],
+    "confidence": 0.22929910340385054
+}

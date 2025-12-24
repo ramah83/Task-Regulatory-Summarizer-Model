@@ -1,0 +1,19 @@
+{
+    "question": "What does GDPR Article 15 require?",
+    "answer": "GDPR Article 15 grants data subjects the right to obtain confirmation about whether their personal data is being processed and access to that data, including information about processing purposes and recipients.",
+    "sources": [
+        {
+            "regulation": "GDPR",
+            "article": "Article 21",
+            "title": "Right to object",
+            "score": 0.1239696951101492
+        },
+        {
+            "regulation": "GDPR",
+            "article": "Article 12",
+            "title": "Transparent information, communication and modalities",
+            "score": 0.12049202007553006
+        }
+    ],
+    "confidence": 0.1239696951101492
+}

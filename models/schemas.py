@@ -13,6 +13,21 @@ class RegulationOutput(BaseModel):
     responsibilities: List[str]
     penalties: str
     data_fields: List[str]
+
+class QuestionInput(BaseModel):
+    question: str = Field(..., min_length=5)
+
+class SourceInfo(BaseModel):
+    regulation: str
+    article: str
+    title: str
+    score: float
+
+class AnswerOutput(BaseModel):
+    question: str
+    answer: str
+    sources: List[SourceInfo]
+    confidence: float
     
 class ErrorResponse(BaseModel):
     error: str
