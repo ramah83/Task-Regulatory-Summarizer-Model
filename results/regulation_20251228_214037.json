@@ -1,0 +1,104 @@
+{
+    "regulation": "GDPR Article 5",
+    "summary": " GDPR Article 5 – Principles relating to processing of personal data. Personal data shall be processed lawfully, fairly and in a transparent manner in relation to the data subject. Data shall be kept in a form which permits identification of data subjects for no longer than is necessary.",
+    "requirements": [
+        {
+            "item_id": "GDPR_Article_5_REQ_550ED1",
+            "text": "GDPR Article 5 – Principles relating to processing of personal data:",
+            "confidence_score": 0.5,
+            "severity": "medium"
+        },
+        {
+            "item_id": "GDPR_Article_5_REQ_26F20E",
+            "text": "1. Personal data shall be processed lawfully, fairly and in a transparent manner in relation to the data subject.",
+            "confidence_score": 0.8999999999999999,
+            "severity": "high"
+        },
+        {
+            "item_id": "GDPR_Article_5_REQ_CAFF82",
+            "text": "2. Personal data shall be collected for specified, explicit and legitimate purposes and not further processed in a manner that is incompatible with those purposes.",
+            "confidence_score": 0.8999999999999999,
+            "severity": "high"
+        },
+        {
+            "item_id": "GDPR_Article_5_REQ_AF7643",
+            "text": "3. Personal data shall be adequate, relevant and limited to what is necessary in relation to the purposes for which they are processed.",
+            "confidence_score": 0.8999999999999999,
+            "severity": "high"
+        },
+        {
+            "item_id": "GDPR_Article_5_REQ_B129FE",
+            "text": "4. Personal data shall be accurate and, where necessary, kept up to date; every reasonable step must be taken to ensure that personal data that are inaccurate are erased or rectified without delay.",
+            "confidence_score": 1.0,
+            "severity": "high"
+        },
+        {
+            "item_id": "GDPR_Article_5_REQ_8F427E",
+            "text": "5. Personal data shall be kept in a form which permits identification of data subjects for no longer than is necessary for the purposes for which the personal data are processed.",
+            "confidence_score": 0.8999999999999999,
+            "severity": "high"
+        },
+        {
+            "item_id": "GDPR_Article_5_REQ_31B5F2",
+            "text": "6. Personal data shall be processed in a manner that ensures appropriate security, including protection against unauthorised or unlawful processing and against accidental loss, destruction or damage, using appropriate technical or organisational measures.",
+            "confidence_score": 0.8999999999999999,
+            "severity": "high"
+        },
+        {
+            "item_id": "GDPR_Article_5_REQ_3DFF79",
+            "text": "The controller shall be responsible for, and able to demonstrate compliance with, these principles.",
+            "confidence_score": 0.7,
+            "severity": "high"
+        }
+    ],
+    "deadlines": [
+        {
+            "item_id": "GDPR_Article_5_DEADLINE_B129FE",
+            "text": "4. Personal data shall be accurate and, where necessary, kept up to date; every reasonable step must be taken to ensure that personal data that are inaccurate are erased or rectified without delay.",
+            "confidence_score": 0.6000000000000001,
+            "severity": "critical"
+        }
+    ],
+    "responsibilities": [
+        {
+            "item_id": "GDPR_Article_5_RESP_3DFF79",
+            "text": "The controller shall be responsible for, and able to demonstrate compliance with, these principles.",
+            "confidence_score": 0.8,
+            "severity": "high"
+        }
+    ],
+    "penalties": [
+        {
+            "item_id": "GDPR_Article_5_PENALTY_E09CD9",
+            "text": "Penalties not explicitly stated but violations may result in regulatory enforcement action",
+            "confidence_score": 0.7,
+            "severity": "critical"
+        }
+    ],
+    "data_fields": [
+        {
+            "item_id": "GDPR_Article_5_DATA_791EE4",
+            "text": "data subject information",
+            "confidence_score": 0.6,
+            "severity": "low"
+        },
+        {
+            "item_id": "GDPR_Article_5_DATA_7C26F6",
+            "text": "identifiers",
+            "confidence_score": 0.6,
+            "severity": "low"
+        },
+        {
+            "item_id": "GDPR_Article_5_DATA_2C5A25",
+            "text": "personal data",
+            "confidence_score": 0.6,
+            "severity": "low"
+        }
+    ],
+    "country": "EU",
+    "region": "Global",
+    "regulator": "European Data Protection Board",
+    "industry": "All",
+    "timestamp": "2025-12-28 21:40:37.884432",
+    "total_items": 14
+}

@@ -75,7 +75,7 @@ class RAGPipeline:
                     }
                     for doc in relevant_docs[:2]
                 ],
-                "confidence": max(top_confidence, 0.1)  # Minimum confidence of 10%
+                "confidence": max(top_confidence, 0.1)  
             }
         
         except Exception as e:

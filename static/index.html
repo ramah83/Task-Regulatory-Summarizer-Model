@@ -77,7 +77,7 @@
             border-color: #D4C9BE;
             background: #FFFFFF;
         }
-        input[type="text"] {
+        input[type="text"], select {
             width: 100%;
             padding: 12px 16px;
             border: 1px solid #E8E3DD;
@@ -87,7 +87,7 @@
             background: #FAF8F6;
             color: #1A1A1A;
         }
-        input[type="text"]:focus {
+        input[type="text"]:focus, select:focus {
             outline: none;
             border-color: #D4C9BE;
             background: #FFFFFF;
@@ -280,6 +280,52 @@
                     <label for="regName">Regulation Name (Optional)</label>
                     <input type="text" id="regName" placeholder="e.g., GDPR Article 5">
                 </div>
+                
+                <!-- Jurisdiction Fields -->
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
+                    <div class="input-group">
+                        <label for="country">Country</label>
+                        <select id="country">
+                            <option value="">Select Country</option>
+                            <option value="EU">European Union</option>
+                            <option value="USA">United States</option>
+                            <option value="India">India</option>
+                            <option value="Canada">Canada</option>
+                            <option value="Brazil">Brazil</option>
+                            <option value="Global">Global</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="region">Region</label>
+                        <select id="region">
+                            <option value="">Select Region</option>
+                            <option value="Europe">Europe</option>
+                            <option value="North America">North America</option>
+                            <option value="Asia">Asia</option>
+                            <option value="South America">South America</option>
+                            <option value="Global">Global</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
+                    <div class="input-group">
+                        <label for="regulator">Regulator</label>
+                        <input type="text" id="regulator" placeholder="e.g., European Data Protection Board">
+                    </div>
+                    <div class="input-group">
+                        <label for="industry">Industry (Optional)</label>
+                        <select id="industry">
+                            <option value="">Select Industry</option>
+                            <option value="All">All Industries</option>
+                            <option value="Technology">Technology</option>
+                            <option value="Healthcare">Healthcare</option>
+                            <option value="Finance">Finance</option>
+                            <option value="Retail">Retail</option>
+                        </select>
+                    </div>
+                </div>
+                
                 <div class="input-group">
                     <label for="regText">Regulation Text</label>
                     <textarea id="regText" placeholder="Paste your regulation text here...">GDPR Article 5 – Principles relating to processing of personal data:
@@ -320,10 +366,45 @@ The controller shall be responsible for, and able to demonstrate compliance with
             </div>
             
             <div class="section">
-                <h2>Results</h2>
+                <h2>Results Dashboard</h2>
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; margin-bottom: 20px;">
+                    <div class="input-group">
+                        <label for="filterCountry">Filter by Country</label>
+                        <select id="filterCountry">
+                            <option value="">All Countries</option>
+                            <option value="EU">European Union</option>
+                            <option value="USA">United States</option>
+                            <option value="India">India</option>
+                            <option value="Global">Global</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="filterRegulation">Filter by Regulation</label>
+                        <input type="text" id="filterRegulation" placeholder="e.g., GDPR">
+                    </div>
+                    <div class="input-group">
+                        <label for="filterSeverity">Filter by Severity</label>
+                        <select id="filterSeverity">
+                            <option value="">All Severities</option>
+                            <option value="critical">Critical</option>
+                            <option value="high">High</option>
+                            <option value="medium">Medium</option>
+                            <option value="low">Low</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="button-group">
+                    <button class="btn-primary" onclick="loadResults()">Load Results</button>
+                    <button class="btn-secondary" onclick="exportResults()">Export Data</button>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>Analysis Results</h2>
                 <div id="stats" class="stats" style="display: none;"></div>
                 <div id="result" class="result-box">
-                    <pre>Click a button above to start analysis or ask a question...</pre>
+                    <pre>Click a button above to start analysis, ask a question, or load results...</pre>
                 </div>
             </div>
         </div>
@@ -421,6 +502,10 @@ The controller shall be responsible for, and able to demonstrate compliance with
         async function extractRegulation() {
             const text = document.getElementById('regText').value;
             const name = document.getElementById('regName').value;
+            const country = document.getElementById('country').value;
+            const region = document.getElementById('region').value;
+            const regulator = document.getElementById('regulator').value;
+            const industry = document.getElementById('industry').value;
             
             if (!text.trim()) {
                 showError('Please enter regulation text');
@@ -435,7 +520,11 @@ The controller shall be responsible for, and able to demonstrate compliance with
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
                         text: text,
-                        regulation_name: name || null
+                        regulation_name: name || null,
+                        country: country || null,
+                        region: region || null,
+                        regulator: regulator || null,
+                        industry: industry || null
                     })
                 });
                 
@@ -444,8 +533,7 @@ The controller shall be responsible for, and able to demonstrate compliance with
                 }
                 
                 const data = await response.json();
-                displayStats(data);
-                displayFormattedResult(data);
+                displayEnhancedResult(data);
             } catch (error) {
                 showError(error.message);
             }
@@ -454,6 +542,10 @@ The controller shall be responsible for, and able to demonstrate compliance with
         async function summarizeOnly() {
             const text = document.getElementById('regText').value;
             const name = document.getElementById('regName').value;
+            const country = document.getElementById('country').value;
+            const region = document.getElementById('region').value;
+            const regulator = document.getElementById('regulator').value;
+            const industry = document.getElementById('industry').value;
             
             if (!text.trim()) {
                 showError('Please enter regulation text');
@@ -468,7 +560,11 @@ The controller shall be responsible for, and able to demonstrate compliance with
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
                         text: text,
-                        regulation_name: name || null
+                        regulation_name: name || null,
+                        country: country || null,
+                        region: region || null,
+                        regulator: regulator || null,
+                        industry: industry || null
                     })
                 });
                 
@@ -477,11 +573,261 @@ The controller shall be responsible for, and able to demonstrate compliance with
                 }
                 
                 const data = await response.json();
-                displayStats(data);
-                displayFormattedResult(data);
+                displayEnhancedResult(data);
             } catch (error) {
                 showError(error.message);
             }
+        }
+        
+        function displayEnhancedResult(data) {
+            const resultDiv = document.getElementById('result');
+            
+            const jurisdictionInfo = `
+                <div style="background: #F5F1ED; padding: 16px; border-radius: 8px; margin-bottom: 20px;">
+                    <h4 style="color: #8B4513; margin-bottom: 8px;">Jurisdiction Information</h4>
+                    <p><strong>Country:</strong> ${data.country || 'Not specified'}</p>
+                    <p><strong>Region:</strong> ${data.region || 'Not specified'}</p>
+                    <p><strong>Regulator:</strong> ${data.regulator || 'Not specified'}</p>
+                    <p><strong>Industry:</strong> ${data.industry || 'Not specified'}</p>
+                    <p><strong>Total Items:</strong> ${data.total_items || 0}</p>
+                    <p><strong>Timestamp:</strong> ${new Date(data.timestamp).toLocaleString()}</p>
+                </div>
+            `;
+            
+            resultDiv.innerHTML = jurisdictionInfo + `
+                <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">
+                    <div style="margin-bottom: 24px;">
+                        <h3 style="color: #8B4513; font-size: 1.1em; font-weight: 700; margin-bottom: 8px;">Regulation</h3>
+                        <p style="color: #1A1A1A; line-height: 1.6;">${data.regulation}</p>
+                    </div>
+                    
+                    <div style="margin-bottom: 24px;">
+                        <h3 style="color: #8B4513; font-size: 1.1em; font-weight: 700; margin-bottom: 8px;">Summary</h3>
+                        <p style="color: #1A1A1A; line-height: 1.6;">${data.summary}</p>
+                    </div>
+                    
+                    ${displayExtractedItems('Requirements', data.requirements)}
+                    ${displayExtractedItems('Deadlines', data.deadlines)}
+                    ${displayExtractedItems('Responsibilities', data.responsibilities)}
+                    ${displayExtractedItems('Penalties', data.penalties)}
+                    ${displayExtractedItems('Data Fields', data.data_fields)}
+                </div>
+            `;
+            
+            displayEnhancedStats(data);
+        }
+        
+        function displayExtractedItems(title, items) {
+            if (!items || items.length === 0) return '';
+            
+            const itemsHtml = items.map(item => {
+                const severityColor = getSeverityColor(item.severity);
+                const confidencePercent = Math.round(item.confidence_score * 100);
+                
+                return `
+                    <li style="margin-bottom: 12px; padding: 8px; border-left: 4px solid ${severityColor}; background: #FAF8F6;">
+                        <div style="margin-bottom: 4px;">
+                            <strong>ID:</strong> ${item.item_id}
+                            <span style="float: right;">
+                                <span style="background: ${severityColor}; color: white; padding: 2px 6px; border-radius: 4px; font-size: 12px; margin-right: 8px;">
+                                    ${item.severity.toUpperCase()}
+                                </span>
+                                <span style="background: #D4C9BE; color: #1A1A1A; padding: 2px 6px; border-radius: 4px; font-size: 12px;">
+                                    ${confidencePercent}%
+                                </span>
+                            </span>
+                        </div>
+                        <div>${item.text}</div>
+                    </li>
+                `;
+            }).join('');
+            
+            return `
+                <div style="margin-bottom: 24px;">
+                    <h3 style="color: #8B4513; font-size: 1.1em; font-weight: 700; margin-bottom: 8px;">${title}</h3>
+                    <ul style="color: #1A1A1A; line-height: 1.8; padding-left: 0; list-style: none;">
+                        ${itemsHtml}
+                    </ul>
+                </div>
+            `;
+        }
+        
+        function getSeverityColor(severity) {
+            switch(severity) {
+                case 'critical': return '#DC2626';
+                case 'high': return '#EA580C';
+                case 'medium': return '#D97706';
+                case 'low': return '#65A30D';
+                default: return '#6B7280';
+            }
+        }
+        
+        function displayEnhancedStats(data) {
+            const statsDiv = document.getElementById('stats');
+            statsDiv.style.display = 'grid';
+            
+            const totalItems = data.total_items || 0;
+            const criticalItems = countItemsBySeverity(data, 'critical');
+            const highItems = countItemsBySeverity(data, 'high');
+            const avgConfidence = calculateAverageConfidence(data);
+            
+            statsDiv.innerHTML = `
+                <div class="stat-card">
+                    <h3>${totalItems}</h3>
+                    <p>Total Items</p>
+                </div>
+                <div class="stat-card">
+                    <h3>${criticalItems}</h3>
+                    <p>Critical Items</p>
+                </div>
+                <div class="stat-card">
+                    <h3>${highItems}</h3>
+                    <p>High Priority</p>
+                </div>
+                <div class="stat-card">
+                    <h3>${avgConfidence}%</h3>
+                    <p>Avg Confidence</p>
+                </div>
+            `;
+        }
+        
+        function countItemsBySeverity(data, severity) {
+            let count = 0;
+            ['requirements', 'deadlines', 'responsibilities', 'penalties', 'data_fields'].forEach(category => {
+                if (data[category]) {
+                    count += data[category].filter(item => item.severity === severity).length;
+                }
+            });
+            return count;
+        }
+        
+        function calculateAverageConfidence(data) {
+            let totalConfidence = 0;
+            let totalItems = 0;
+            
+            ['requirements', 'deadlines', 'responsibilities', 'penalties', 'data_fields'].forEach(category => {
+                if (data[category]) {
+                    data[category].forEach(item => {
+                        totalConfidence += item.confidence_score;
+                        totalItems++;
+                    });
+                }
+            });
+            
+            return totalItems > 0 ? Math.round((totalConfidence / totalItems) * 100) : 0;
+        }
+        
+        async function loadResults(page = 1) {
+            const country = document.getElementById('filterCountry').value;
+            const regulation = document.getElementById('filterRegulation').value;
+            const severity = document.getElementById('filterSeverity').value;
+            
+            showLoading();
+            
+            try {
+                let url = `${API_BASE}/results?page=${page}&limit=20`;
+                if (country) url += `&country=${country}`;
+                if (regulation) url += `&regulation=${regulation}`;
+                if (severity) url += `&severity=${severity}`;
+                
+                const response = await fetch(url);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                
+                const data = await response.json();
+                displayResultsList(data);
+            } catch (error) {
+                showError(error.message);
+            }
+        }
+        
+        function loadResultsPage(page) {
+            loadResults(page);
+        }
+        
+        function displayResultsList(data) {
+            const resultDiv = document.getElementById('result');
+            
+            if (data.results.length === 0) {
+                resultDiv.innerHTML = '<p>No results found with the current filters.</p>';
+                return;
+            }
+            
+            const resultsHtml = data.results.map(result => `
+                <div style="border: 1px solid #E8E3DD; border-radius: 8px; padding: 16px; margin-bottom: 16px; background: #FAF8F6;">
+                    <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 8px;">
+                        <h4 style="color: #8B4513; margin: 0;">${result.regulation}</h4>
+                        <span style="background: #D4C9BE; color: #1A1A1A; padding: 4px 8px; border-radius: 4px; font-size: 12px;">
+                            ${result.country || 'Unknown'}
+                        </span>
+                    </div>
+                    <p style="color: #666; font-size: 14px; margin-bottom: 8px;">
+                        ${new Date(result.timestamp).toLocaleString()} | ${result.total_items} items
+                    </p>
+                    <p style="color: #1A1A1A; line-height: 1.5; margin-bottom: 12px;">
+                        ${result.summary}
+                    </p>
+                    <button onclick="loadResultDetail('${result.filename}')" style="background: #8B4513; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer;">
+                        View Details
+                    </button>
+                </div>
+            `).join('');
+            
+            resultDiv.innerHTML = `
+                <div style="margin-bottom: 16px;">
+                    <h3 style="color: #8B4513;">Results (${data.total} total, showing page ${data.page})</h3>
+                </div>
+                ${resultsHtml}
+                <div style="margin-top: 20px; text-align: center;">
+                    ${data.has_prev ? `<button onclick="loadResultsPage(${data.page - 1})" class="btn-secondary">Previous</button>` : ''}
+                    ${data.has_next ? `<button onclick="loadResultsPage(${data.page + 1})" class="btn-secondary" style="margin-left: 10px;">Next</button>` : ''}
+                </div>
+            `;
+        }
+        
+        async function loadResultDetail(filename) {
+            showLoading();
+            
+            try {
+                const response = await fetch(`${API_BASE}/results/${filename}`);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                
+                const data = await response.json();
+                displayEnhancedResult(data);
+            } catch (error) {
+                showError(error.message);
+            }
+        }
+        
+        async function exportResults() {
+            try {
+                const response = await fetch(`${API_BASE}/results?page=1&limit=1000`);
+                const data = await response.json();
+                
+                const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `finsentsis_results_${new Date().toISOString().split('T')[0]}.json`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                
+                showSuccess('Results exported successfully!');
+            } catch (error) {
+                showError('Failed to export results');
+            }
+        }
+        
+        function showSuccess(message) {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = `<div class="success">${message}</div>`;
         }
         
         async function checkHealth() {
